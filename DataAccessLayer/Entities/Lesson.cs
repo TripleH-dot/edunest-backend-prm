@@ -30,5 +30,7 @@ namespace DataAccessLayer.Entities
         // Navigation properties
         [ForeignKey("BookingId")]
         public virtual Booking Booking { get; set; }
+
+        public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     }
 }

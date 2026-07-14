@@ -35,5 +35,20 @@ namespace DataAccessLayer.Entities
 
         [ForeignKey("UserId")]
         public virtual User User { get; set; } = null!;
+
+        [ForeignKey("BookingId")]
+        public virtual Booking? Booking { get; set; }
+
+        [ForeignKey("LessonId")]
+        public virtual Lesson? Lesson { get; set; }
+
+        [ForeignKey("AvailabilityId")]
+        public virtual Availability? Availability { get; set; }
+
+        [ForeignKey("MaterialId")]
+        public virtual Material? Material { get; set; }
+
+        [ForeignKey("PaymentId")]
+        public virtual Payment? Payment { get; set; }
     }
 }

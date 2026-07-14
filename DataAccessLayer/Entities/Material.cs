@@ -48,5 +48,7 @@ namespace DataAccessLayer.Entities
 
         [ForeignKey("MaterialSectionId")]
         public virtual MaterialSection? Section { get; set; }
+
+        public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     }
 }
