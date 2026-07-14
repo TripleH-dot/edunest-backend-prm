@@ -33,9 +33,6 @@ namespace DataAccessLayer.Entities
         public DbSet<Message> Messages { get; set; }
         public DbSet<Notification> Notifications { get; set; }
 
-        //metric
-        public DbSet<AppMetric> AppMetrics { get; set; }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -180,6 +177,36 @@ namespace DataAccessLayer.Entities
                 .HasForeignKey(n => n.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Booking)
+                .WithMany(b => b.Notifications)
+                .HasForeignKey(n => n.BookingId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Lesson)
+                .WithMany(l => l.Notifications)
+                .HasForeignKey(n => n.LessonId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Availability)
+                .WithMany(a => a.Notifications)
+                .HasForeignKey(n => n.AvailabilityId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Material)
+                .WithMany(m => m.Notifications)
+                .HasForeignKey(n => n.MaterialId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Payment)
+                .WithMany(p => p.Notifications)
+                .HasForeignKey(n => n.PaymentId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             // ── Indexes ───────────────────────────────────────────────────────
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
@@ -199,9 +226,6 @@ namespace DataAccessLayer.Entities
 
             modelBuilder.Entity<Material>()
                 .HasIndex(m => new { m.AvailabilityId, m.MaterialSectionId, m.CreatedAt });
-
-            modelBuilder.Entity<AppMetric>()
-    .HasIndex(x => new { x.Type, x.DeviceId });
 
             modelBuilder.Entity<Notification>()
                 .HasIndex(n => new { n.UserId, n.IsRead, n.CreatedAt });

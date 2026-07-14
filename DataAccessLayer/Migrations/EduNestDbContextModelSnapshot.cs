@@ -22,49 +22,6 @@ namespace DataAccessLayer.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("DataAccessLayer.Entities.AppMetric", b =>
-                {
-                    b.Property<int>("AppMetricId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("appmetricid");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("AppMetricId"));
-
-                    b.Property<string>("AppVersion")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("appversion");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("createdat");
-
-                    b.Property<string>("DeviceId")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("deviceid");
-
-                    b.Property<string>("Platform")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("platform");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
-                        .HasColumnName("type");
-
-                    b.HasKey("AppMetricId")
-                        .HasName("pk_appmetrics");
-
-                    b.HasIndex("Type", "DeviceId")
-                        .HasDatabaseName("ix_appmetrics_type_deviceid");
-
-                    b.ToTable("appmetrics");
-                });
-
             modelBuilder.Entity("DataAccessLayer.Entities.Availability", b =>
                 {
                     b.Property<int>("AvailabilityId")
@@ -528,6 +485,21 @@ namespace DataAccessLayer.Migrations
                     b.HasKey("NotificationId")
                         .HasName("pk_notifications");
 
+                    b.HasIndex("AvailabilityId")
+                        .HasDatabaseName("ix_notifications_availabilityid");
+
+                    b.HasIndex("BookingId")
+                        .HasDatabaseName("ix_notifications_bookingid");
+
+                    b.HasIndex("LessonId")
+                        .HasDatabaseName("ix_notifications_lessonid");
+
+                    b.HasIndex("MaterialId")
+                        .HasDatabaseName("ix_notifications_materialid");
+
+                    b.HasIndex("PaymentId")
+                        .HasDatabaseName("ix_notifications_paymentid");
+
                     b.HasIndex("UserId", "IsRead", "CreatedAt")
                         .HasDatabaseName("ix_notifications_userid_isread_createdat");
 
@@ -939,12 +911,52 @@ namespace DataAccessLayer.Migrations
 
             modelBuilder.Entity("DataAccessLayer.Entities.Notification", b =>
                 {
+                    b.HasOne("DataAccessLayer.Entities.Availability", "Availability")
+                        .WithMany("Notifications")
+                        .HasForeignKey("AvailabilityId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_availabilities_availabilityid");
+
+                    b.HasOne("DataAccessLayer.Entities.Booking", "Booking")
+                        .WithMany("Notifications")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_bookings_bookingid");
+
+                    b.HasOne("DataAccessLayer.Entities.Lesson", "Lesson")
+                        .WithMany("Notifications")
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_lessons_lessonid");
+
+                    b.HasOne("DataAccessLayer.Entities.Material", "Material")
+                        .WithMany("Notifications")
+                        .HasForeignKey("MaterialId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_materials_materialid");
+
+                    b.HasOne("DataAccessLayer.Entities.Payment", "Payment")
+                        .WithMany("Notifications")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_payments_paymentid");
+
                     b.HasOne("DataAccessLayer.Entities.User", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_notifications_users_userid");
+
+                    b.Navigation("Availability");
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Lesson");
+
+                    b.Navigation("Material");
+
+                    b.Navigation("Payment");
 
                     b.Navigation("User");
                 });
@@ -1013,11 +1025,15 @@ namespace DataAccessLayer.Migrations
                     b.Navigation("MaterialSections");
 
                     b.Navigation("Materials");
+
+                    b.Navigation("Notifications");
                 });
 
             modelBuilder.Entity("DataAccessLayer.Entities.Booking", b =>
                 {
                     b.Navigation("Lessons");
+
+                    b.Navigation("Notifications");
 
                     b.Navigation("Payments");
                 });
@@ -1029,9 +1045,24 @@ namespace DataAccessLayer.Migrations
                     b.Navigation("Messages");
                 });
 
+            modelBuilder.Entity("DataAccessLayer.Entities.Lesson", b =>
+                {
+                    b.Navigation("Notifications");
+                });
+
+            modelBuilder.Entity("DataAccessLayer.Entities.Material", b =>
+                {
+                    b.Navigation("Notifications");
+                });
+
             modelBuilder.Entity("DataAccessLayer.Entities.MaterialSection", b =>
                 {
                     b.Navigation("Materials");
+                });
+
+            modelBuilder.Entity("DataAccessLayer.Entities.Payment", b =>
+                {
+                    b.Navigation("Notifications");
                 });
 
             modelBuilder.Entity("DataAccessLayer.Entities.Student", b =>

@@ -43,5 +43,6 @@ namespace DataAccessLayer.Entities
 
         public virtual ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
         public virtual ICollection<Payment> Payments { get; set; } = new List<Payment>();
+        public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     }
 }
