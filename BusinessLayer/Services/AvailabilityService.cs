@@ -390,6 +390,7 @@ namespace BusinessLayer.Services
                 TutorId = a.TutorId,
                 TutorUserId = a.Tutor?.UserId ?? 0,
                 TutorName = a.Tutor?.User?.Name ?? $"Tutor #{a.TutorId}",
+                TutorEmail = a.Tutor?.User?.Email ?? string.Empty,
                 TutorAvatarUrl = AvatarUrl(a.Tutor?.User),
 
                 SubjectId = a.SubjectId,
