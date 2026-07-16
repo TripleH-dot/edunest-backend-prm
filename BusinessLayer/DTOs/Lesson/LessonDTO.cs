@@ -11,6 +11,11 @@ namespace BusinessLayer.DTOs.Lesson
 
         public int AvailabilityId { get; set; }
         public int AvailabilitySlot { get; set; }
+        public string Level { get; set; } = string.Empty;
+        public DateTime StartCourseTime { get; set; }
+        public DateTime EndCourseTime { get; set; }
+        public string Mode { get; set; } = string.Empty;
+        public string? OfflineAreas { get; set; }
 
         public int TutorId { get; set; }
         public int TutorUserId { get; set; }

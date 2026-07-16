@@ -362,6 +362,11 @@ namespace BusinessLayer.Services
 
                 AvailabilityId = availability.AvailabilityId,
                 AvailabilitySlot = availability.Slot,
+                Level = availability.Level,
+                StartCourseTime = availability.StartCourseTime,
+                EndCourseTime = availability.EndCourseTime,
+                Mode = availability.Mode,
+                OfflineAreas = availability.OfflineAreas,
 
                 TutorId = availability.TutorId,
                 TutorUserId = tutor?.UserId ?? 0,
