@@ -10,6 +10,7 @@ namespace BusinessLayer.IServices
     public interface IAvailabilityService
     {
         Task<List<AvailabilityResponse>> GetAllAsync();
+        Task<AvailabilityResponse> GetAvailabilityDetailByIdAsync(int availabilityId);
         Task<List<AvailabilityResponse>> GetByTutorAsync(int tutorId);
         Task<List<AvailabilityResponse>> GetMyAvailabilityAsync(int tutorUserId);
         Task<AvailabilityResponse> CreateAsync(int tutorUserId, CreateAvailabilityRequest request);
