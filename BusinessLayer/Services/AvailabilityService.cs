@@ -39,6 +39,20 @@ namespace BusinessLayer.Services
             return data.Select(ToResponse).ToList();
         }
 
+        public async Task<AvailabilityResponse> GetAvailabilityDetailByIdAsync(int availabilityId)
+        {
+            var availability = await _db.Availabilities
+                .Include(a => a.Tutor)
+                    .ThenInclude(t => t.User)
+                .Include(a => a.Subject)
+                .Include(a => a.Bookings)
+                    .ThenInclude(b => b.Payments)
+                .FirstOrDefaultAsync(a => a.AvailabilityId == availabilityId)
+                ?? throw new KeyNotFoundException("Availability not found.");
+
+            return ToResponse(availability);
+        }
+
         public async Task<List<AvailabilityResponse>> GetByTutorAsync(int tutorId)
         {
             var data = await _db.Availabilities

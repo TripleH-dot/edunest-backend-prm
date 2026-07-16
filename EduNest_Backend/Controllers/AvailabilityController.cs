@@ -24,6 +24,19 @@ namespace EduNest_Backend.Controllers
             return Ok(await _availabilityService.GetAllAsync());
         }
 
+        [HttpGet("{availabilityId:int}")]
+        public async Task<ActionResult<AvailabilityResponse>> GetAvailabilityDetailById(int availabilityId)
+        {
+            try
+            {
+                return Ok(await _availabilityService.GetAvailabilityDetailByIdAsync(availabilityId));
+            }
+            catch (Exception ex)
+            {
+                return HandleException(ex);
+            }
+        }
+
         [HttpGet("tutor/{tutorId:int}")]
         public async Task<ActionResult<List<AvailabilityResponse>>> GetByTutor(int tutorId)
         {
